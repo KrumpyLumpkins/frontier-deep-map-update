@@ -69,7 +69,7 @@
   th { color: var(--dim); font-weight: 500; font-size: 13px; }
   td:first-child { white-space: nowrap; font-weight: 600; }
   td:nth-child(2) { color: var(--dim); }
-  .cols { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 6px; }
+  .cols { display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 6px; }
   .cols h3 { font-size: 14px; margin: 0 0 6px; color: var(--dim); font-weight: 500; }
   .cols p { font-size: 15px; }
   code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--land); padding: 1px 5px; border-radius: 4px; }
@@ -89,9 +89,9 @@
 <body class="nojs">
 <main>
   <h1>The Deep map update</h1>
-  <p class="lede">A proposed change to Frontier Season 1's Deep: a hexagonal map that grows, one center Archive, rings of sites around it, four evenly placed gates, and a daily draw for which Aspect enters where.</p>
-  <span class="status">Proposed for eternum #5236 · being built on a local branch · nothing pushed yet</span>
-  <p class="update"><b>Latest change:</b> the map is now a hexagon that grows with its size. Its edge sits 6 tiles beyond the gates, so it is 24, 30, and 36 tiles from the center at sizes 1, 2, and 3. It replaces the fixed 50 by 50 square.</p>
+  <p class="lede">A change to Frontier Season 1's Deep, built on eternum #5236: a hexagonal map that grows, one center Archive, rings of sites around it, four evenly placed gates, and a daily draw for which Aspect enters where.</p>
+  <span class="status">Committed to eternum #5236 · 19 commits on <code>feat/frontier-s1</code> · release 30 · needs a fresh shard</span>
+  <p class="update"><b>Latest change:</b> the build is finished and on the pull request's branch, on top of the Release 29 shop work, as release 30. One rule is new since this page was first shared: each day settles before it opens (see "What is drawn each day").</p>
 
   <h2>Why</h2>
   <ul>
@@ -111,7 +111,7 @@
   </ul>
 
   <h2>What is drawn each day</h2>
-  <p>Two things change at each day's start: <b>the kind of every site</b> except the center, and <b>which Aspect enters by which gate</b>. The gates themselves do not move within a size. Every site is open from the start of the day.</p>
+  <p>Two things change at each day's start: <b>the kind of every site</b> except the center, and <b>which Aspect enters by which gate</b>. The gates themselves do not move within a size. Each day settles before it opens: the day's first orders, from any player anywhere in the game, seat the Aspects and set out the sites, over a few transactions on a busy morning. Then every site on the map opens together. Until then, entering the Deep and orders at its sites wait.</p>
 
   <div class="board needs-js">
     <div class="controls">
@@ -146,7 +146,7 @@
       <tr><td>Sites</td><td>Four rings of six around an empty plaza</td><td>A center Archive, then rings 6 tiles apart; the outer ring has corners only. 13, 25, and 43 sites at sizes 1, 2, and 3</td></tr>
       <tr><td>Gates</td><td>Four fixed gates 24 tiles out; north and south placed by a zigzag</td><td>Four gates on the ring beyond the sites, at side midpoints: 18, 24, and 30 tiles out</td></tr>
       <tr><td>Seats</td><td>An Aspect keeps its gate all season</td><td>Drawn each day from a bag of the six arrangements</td></tr>
-      <tr><td>Opening</td><td>Rings 2 to 4 open during a day at 50, 100, and 150 Realms entered</td><td>Every site on the map is open from the day's start</td></tr>
+      <tr><td>Opening</td><td>Rings 2 to 4 open during a day at 50, 100, and 150 Realms entered</td><td>Every site on the map opens together, once the day's first orders have settled it</td></tr>
       <tr><td>Growth</td><td>Resets every day</td><td>The first day 100 distinct Realms enter, the map is one size larger from the next day, for the season; again at 200. The gates and the edge move out 6 tiles each time. No size 4</td></tr>
       <tr><td>Archive and Altar pay</td><td>6, 3, or 2 a tick by how many are open</td><td>2 a tick at the center, 1 at every other site</td></tr>
       <tr><td>Altar bar</td><td>1,500</td><td>1,000</td></tr>
@@ -156,32 +156,28 @@
   <div class="cols" style="margin-top:22px">
     <div><h3>Removed</h3><p>Rings that open mid-day, pay that reprices by count, the gate for life, the zigzag gate placement, the empty plaza, the fixed square region.</p></div>
     <div><h3>Already in the branch</h3><p>Army against army with the same-Aspect refusal (release 26). Nothing to add.</p></div>
+    <div><h3>Also settled</h3><p>Two Aspects reaching the height on the same tick record one winner, the first Archive in slot order with the center first, and the tick pays once.</p></div>
     <div><h3>Unchanged</h3><p>Winning height 10,000. Cores and mines at 300. Every price, rate, store, research row, stamina number, Oath, and relic.</p></div>
   </div>
 
-  <h2>Where it lands</h2>
-  <p class="dim">A first pass from reading the branch at <code>ff7749e6018</code>. The exact build plan is being written.</p>
+  <h2>What landed</h2>
+  <p class="dim">19 commits on <code>feat/frontier-s1</code>, 129 files, on top of the pull request's head <code>8a0855d08be</code>.</p>
   <ul>
-    <li>The Season 1 preset and its generator, into <code>balance/deep.cairo</code></li>
-    <li><code>deep.cairo</code> (<code>gate</code>, <code>place</code>, <code>kind_at</code>, the layout check), <code>logic/deep_sites.cairo</code>, <code>logic/deep_ticks.cairo</code></li>
-    <li>New stored state: the map's size and the day's seats. The Deep's bounds follow the size</li>
-    <li><code>packages/core</code> Deep geometry; the client's Deep scene and gate kits, since an Aspect's gate now moves daily; site cards; <code>frontier/deep.mdx</code>; lab scenarios and playtests</li>
-    <li>A release cut</li>
+    <li><b>Contracts</b> (40 files): the Season 1 preset and its generator into <code>balance/deep.cairo</code>; <code>deep.cairo</code> (the hexagon, site slots, gates, the daily draws); <code>logic/deep.cairo</code>, <code>logic/deep_sites.cairo</code>, <code>logic/deep_ticks.cairo</code>, <code>logic/race.cairo</code>; the lifecycle tests and their fixtures</li>
+    <li><b>New stored state:</b> one row a day with the map's size and the day's seats (<code>DeepDay</code>). The Deep's bounds follow the size</li>
+    <li><b>Release 30:</b> the fact schema changes, so it needs a fresh shard and cannot be applied to a game already running. The schema, bindings, fixtures, class pins and Herald's release archive are regenerated</li>
+    <li><b>Client and packages</b> (<code>packages/core</code> 16 files, <code>apps/game</code> 45): the Deep reader and geometry, paths held to today's hexagon, daily gates on the map and minimap, growing terrain, site cards with one pay figure, the Spire's Deep row, lab scenarios and playtest steps</li>
+    <li><b>Services and docs:</b> Herald's release facts, the notifier's Deep site watch (the ring-open alert is removed), <code>frontier/deep.mdx</code> and the Banes page</li>
   </ul>
+  <p><b>Checked before the push:</b> the native landing gate (<code>check-native.sh</code>, every stage), the game, core, Herald, notification and config test suites, the docs build, and the Deep lab scenarios on desktop and phone.</p>
+  <p><b>Measured in the contract tests,</b> against 900 events and 880,000,000 Sierra gas a transaction: the heaviest paying play, 349 events and 440,160,700 gas; a fully held size 3 day rolls over in 4 plays, the heaviest 135 events and 78,639,231 gas; growth from size 2 to 3 with armies standing on the new sites' tiles, 247 events and 247,822,787 gas in one play; an arrival through 200 live armies around one gate, 577,322,077 gas.</p>
 
   <h2>What the simulation says</h2>
   <ul>
-    <li>On release 25, 48 pros finish around day 36 to 40, and no Aspect's win share can be told from a quarter.</li>
-    <li>Not measured on release 28: Logistics at +30 stamina a rank, the Antidote relic, and garrisons that keep their Oaths all postdate it.</li>
-    <li>Small seasons run long: four pros finish most seasons, in the last days before the mist.</li>
+    <li>On release 28's rules, 48 simulated pros finish around day 36 to 40, as on release 25, and no Aspect's win share can be told from a quarter (60 seasons).</li>
+    <li>Small seasons run long: four simulated pros finish 38 of 40 seasons, around day 47.</li>
+    <li>The Release 29 shop, pack and Oath-pick changes are not in the simulation.</li>
   </ul>
-
-  <h2>Questions</h2>
-  <ol>
-    <li>How should this be delivered: a pull request into <code>feat/frontier-s1</code>, or commits pulled in directly?</li>
-    <li>Which release number should it take? It changes the fact schema, so it needs a fresh shard: it cannot be applied to a game already running.</li>
-    <li>Is there Deep work in flight that this should build on top of?</li>
-  </ol>
 </main>
 
 <script>
