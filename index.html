@@ -90,7 +90,7 @@
 <main>
   <h1>The Deep map update</h1>
   <p class="lede">A change to Frontier Season 1's Deep, built on eternum #5236: a hexagonal map that grows, one center Archive, rings of sites around it, four evenly placed gates, and a daily draw for which Aspect enters where.</p>
-  <span class="status">Committed to eternum #5236 · 19 commits on <code>feat/frontier-s1</code> · release 30 · needs a fresh shard</span>
+  <span class="status">Committed to eternum #5236 · 20 commits on <code>feat/frontier-s1</code> · release 30 · needs a fresh shard</span>
   <p class="update"><b>Latest change:</b> the build is finished and on the pull request's branch, on top of the Release 29 shop work, as release 30. One rule is new since this page was first shared: each day settles before it opens (see "What is drawn each day").</p>
 
   <h2>Why</h2>
@@ -161,7 +161,7 @@
   </div>
 
   <h2>What landed</h2>
-  <p class="dim">19 commits on <code>feat/frontier-s1</code>, 129 files, on top of the pull request's head <code>8a0855d08be</code>.</p>
+  <p class="dim">20 commits on <code>feat/frontier-s1</code>, 129 files, on top of the pull request's head <code>8a0855d08be</code>.</p>
   <ul>
     <li><b>Contracts</b> (40 files): the Season 1 preset and its generator into <code>balance/deep.cairo</code>; <code>deep.cairo</code> (the hexagon, site slots, gates, the daily draws); <code>logic/deep.cairo</code>, <code>logic/deep_sites.cairo</code>, <code>logic/deep_ticks.cairo</code>, <code>logic/race.cairo</code>; the lifecycle tests and their fixtures</li>
     <li><b>New stored state:</b> one row a day with the map's size and the day's seats (<code>DeepDay</code>). The Deep's bounds follow the size</li>
